@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask the Grid · Ignite UI</title>
+  <link rel="icon" href="data:,">
+  <!-- styles -->
+</head>
+<body class="ig-typography">
+  <main>
+    <section id="orders" aria-label="Customer orders">
+      <igc-navbar>
+        <strong>Orders</strong>
+        <igc-button slot="end" id="undo" variant="flat" hidden>Undo</igc-button>
+        <igc-button slot="end" id="toggle" variant="contained" aria-controls="assistant" aria-expanded="true">
+          <igc-icon slot="prefix" name="auto_suggest"></igc-icon>Ask AI
+        </igc-button>
+      </igc-navbar>
+      <igc-grid-lite id="grid" aria-label="Orders">
+        <igc-grid-lite-column id="customer" header="Customer" field="customer" sortable width="minmax(103px, 1.6fr)"></igc-grid-lite-column>
+        <igc-grid-lite-column header="Region" field="region" sortable width="minmax(76px, 1fr)"></igc-grid-lite-column>
+        <igc-grid-lite-column id="status" header="Status" field="status" sortable width="minmax(86px, 1.1fr)"></igc-grid-lite-column>
+        <igc-grid-lite-column id="amount" header="Amount" field="amount" data-type="number" sortable width="minmax(88px, 1fr)"></igc-grid-lite-column>
+      </igc-grid-lite>
+      <span id="empty" hidden>No matching orders. Try “Show all”.</span>
+      <footer aria-live="polite">
+        <span id="count"></span>
+        <igc-button id="reset" variant="flat" hidden>Show all</igc-button>
+        <span class="total">Total <strong id="total"></strong></span>
+      </footer>
+    </section>
+    <aside id="assistant" aria-label="Grid assistant">
+      <igc-chat id="chat">
+        <span slot="title" class="chat-title">
+          <igc-icon name="auto_suggest"></igc-icon>Grid assistant
+        </span>
+        <igc-button slot="actions" id="restart" variant="flat" hidden>Start over</igc-button>
+        <igc-icon-button slot="actions" variant="flat" id="close" name="input_clear"
+          aria-label="Close assistant" title="Close assistant"></igc-icon-button>
+        <div slot="empty-state" class="welcome">
+          <strong>What would you like to see?</strong>
+          <span>Filter orders, find the largest ones or compare totals across regions.</span>
+        </div>
+        <span slot="suggestions-header">Try a prompt</span>
+      </igc-chat>
+      <small id="mode">Local demo · Rule-based replies</small>
+    </aside>
+  </main>
+  <noscript>Enable JavaScript to try this Ignite UI sample.</noscript>
+  <!-- app -->
+</body>
+</html>
